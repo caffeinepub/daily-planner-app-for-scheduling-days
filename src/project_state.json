@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "App to help people schedule their days (daily planner/scheduling app).",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-build-the-core-frontend-layout-for-the-scheduling-app-with-a-consistent-coherent-visual-theme-colors-typography-spacing-and-component-styling-applied-across-all-screens",
+      "title": "Build the core frontend layout for the scheduling app with a consistent, coherent visual theme (colors, typography, spacing, and component styling) applied across all screens.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-day-view-ui-that-lets-a-user-see-all-schedule-items-for-a-selected-date-including-time-blocks-and-status-indicators",
+      "title": "Create a Day view UI that lets a user see all schedule items for a selected date, including time blocks and status indicators.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-schedule-item-creation-and-editing-flows-on-the-frontend-form-with-title-date-start-time-end-time-duration-notes-status",
+      "title": "Add schedule item creation and editing flows on the frontend (form with title, date, start time, end time/duration, notes, status).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-week-overview-ui-to-help-users-plan-across-multiple-days-and-quickly-navigate-to-a-specific-day",
+      "title": "Add a Week overview UI to help users plan across multiple days and quickly navigate to a specific day.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-integrate-frontend-data-fetching-mutations-with-the-backend-using-react-query-including-loading-states-and-error-handling",
+      "title": "Integrate frontend data fetching/mutations with the backend using React Query, including loading states and error handling.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Build an app that helps people schedule their days (daily planner).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Implement backend data model and storage for a daily scheduling app, including per-user schedules scoped by caller principal.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Provide backend CRUD APIs for schedule items (create, list by date range, update, delete) and basic validation for time ranges.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Daily planner app for scheduling days",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

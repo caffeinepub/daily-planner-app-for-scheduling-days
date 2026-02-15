@@ -1,0 +1,107 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-14T23:54:01.039Z",
+  "summary": "The diff implements a themed Day/Week planner UI with React Query integration and Internet Identity gating, plus a Motoko backend with per-caller schedule item CRUD. However, several backend data-model/storage acceptance criteria are not met (missing required fields and stable persistence), and some required APIs/behaviors are not clearly present in the diff. The diff also introduces unrequested authorization/access-control and user profile features.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Backend ScheduleItem must include at least: id, title, date (ISO yyyy-mm-dd), startTime (HH:MM), endTime (HH:MM or duration), optional notes, and status (e.g., planned/done).",
+      "reason": "The backend ScheduleItem type uses `startTime`/`endTime` as `Time.Time` timestamps and includes `description`/`createdAt`, but does not show `date` (ISO string), `notes` (optional), or `status`. It also does not represent times as HH:MM strings or duration.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "Data persists across canister upgrades using stable storage.",
+      "reason": "The diff shows in-memory Maps (`scheduleItems`, `userProfiles`) and `nextItemId` without any `stable var` or `preupgrade`/`postupgrade` logic in the visible portion. Persistence is not evidenced.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Provide APIs to get items for a given date (single-day query).",
+      "reason": "Only `getScheduleItemsByDateRange(startRange, endRange)` is shown. No dedicated 'get items for a given date' API is evidenced.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "List endpoints return items sorted by start time for a given day.",
+      "reason": "The range query sorts items, but there is no explicit day-specific list endpoint shown; also the filter/sort chain is only shown for the range endpoint and may not guarantee correct per-day sorting semantics as required.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Frontend schedule item form must support notes and status fields (planned/done) and persist them.",
+      "reason": "The ScheduleItemDialog form data includes `title`, `description`, `date`, `startTime`, `endTime` only; there is no status field and no separate notes field (description is not the same as optional notes + status requirement).",
+      "evidence": [
+        "frontend/src/components/schedule/ScheduleItemDialog.tsx",
+        "frontend/src/components/schedule/ScheduleItemCard.tsx",
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Role/permission-based access control with admin token initialization and authorization traps.",
+      "reason": "BuildRequest only constrained auth to Internet Identity if needed; it did not request RBAC/admin tokens or access-control initialization via a secret URL parameter.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/utils/urlParams.ts"
+      ]
+    },
+    {
+      "description": "User profile creation/storage and mandatory profile setup dialog (name).",
+      "reason": "User profiles are not part of the requested daily scheduling requirements; the spec focuses on schedule items per user, not profile management.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/auth/ProfileSetupDialog.tsx",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "description": "Authentication gating screens (AccessDeniedScreen/AuthGate) blocking app use unless logged in.",
+      "reason": "Authentication UX was optional (“only Internet Identity is allowed if authentication UX is needed”), but gating the entire app and adding dedicated screens was not explicitly requested as a requirement.",
+      "evidence": [
+        "frontend/src/components/auth/AuthGate.tsx",
+        "frontend/src/components/auth/AccessDeniedScreen.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/auth/AccessDeniedScreen.tsx",
+    "frontend/src/components/auth/AuthGate.tsx",
+    "frontend/src/components/auth/LoginButton.tsx",
+    "frontend/src/components/auth/ProfileSetupDialog.tsx",
+    "frontend/src/components/layout/AppLayout.tsx",
+    "frontend/src/components/schedule/DeleteScheduleItemConfirmDialog.tsx",
+    "frontend/src/components/schedule/ScheduleItemCard.tsx",
+    "frontend/src/components/schedule/ScheduleItemDialog.tsx",
+    "frontend/src/components/schedule/WeekDaySummaryCard.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/utils.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/DayView.tsx",
+    "frontend/src/pages/WeekView.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

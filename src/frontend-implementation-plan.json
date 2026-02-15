@@ -1,0 +1,193 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Daily Planner Scheduling App (Frontend)",
+  "requirements": [
+    {
+      "id": "REQ-3",
+      "summary": "Implement core app layout with consistent theme (header/nav + main content) across scheduling screens.",
+      "acceptanceCriteria": [
+        "App has a clear header/nav and main content area.",
+        "A single distinct visual theme is applied consistently across views (avoid default unstyled look).",
+        "User-facing text is in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add the app shell layout (header/nav + main content) and wire top-level navigation between Day and Week views. Use shadcn-ui components (e.g., Card, Button, Tabs/Toggle) to ensure consistent styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define/adjust global theme tokens and base typography/spacing so the UI has a coherent look across all screens (align with Tailwind + shadcn-ui variable-driven styling). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend theme configuration (colors/radii/typography as needed) to support the planner’s consistent visual theme across views."
+        },
+        {
+          "path": "frontend/src/components/layout/AppLayout.tsx",
+          "operation": "create",
+          "description": "Create a reusable AppLayout component that renders header/nav and a main content container, used by all planner screens. Use shadcn-ui primitives for consistent structure. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create a Login/Logout button using the authorization component’s frontend guidance (Internet Identity via useInternetIdentity + React Query cache clearing on logout). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/AccessDeniedScreen.tsx",
+          "operation": "create",
+          "description": "Create an access gate screen prompting login when unauthenticated, as recommended by the authorization component. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Create a Day view to select a date and display that day’s schedule items with status indicators and empty state.",
+      "acceptanceCriteria": [
+        "User can select a date and see a list (or timeline) of items for that date.",
+        "Items are displayed in start-time order and show at least title + time range + status.",
+        "Empty state is shown when a day has no items."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/DayView.tsx",
+          "operation": "create",
+          "description": "Implement the Day view: date picker/selector, loading and empty states, and a list/timeline of schedule items with title + time range + status indicators. Use shadcn-ui components (e.g., Card, Badge, Skeleton, Alert) for consistent UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/schedule/ScheduleItemCard.tsx",
+          "operation": "create",
+          "description": "Create a presentational component to render a single schedule item (title, time range, status, and quick actions). Use shadcn-ui components for styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/utils/datetime.ts",
+          "operation": "create",
+          "description": "Add frontend helpers for date selection and converting UI date/time inputs to/from backend Time (bigint) ranges for day boundaries, plus formatting for display."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Day view into the app navigation so it’s reachable from the header/nav and can receive the currently selected date context."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add schedule item create/edit/delete flows (form with validation) and refresh the Day view after mutations.",
+      "acceptanceCriteria": [
+        "User can add a new schedule item from the Day view.",
+        "User can edit and delete an existing item.",
+        "Form validation prevents saving when required fields are missing or time range is invalid.",
+        "On successful create/update/delete, the Day view refreshes to reflect changes."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/schedule/ScheduleItemForm.tsx",
+          "operation": "create",
+          "description": "Create a reusable form for schedule items (title, date, start time, end time/duration, notes, status) with client-side validation (required fields + end after start). Use shadcn-ui inputs/selects/textarea. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/schedule/ScheduleItemDialog.tsx",
+          "operation": "create",
+          "description": "Wrap the ScheduleItemForm in a modal/dialog for create/edit flows initiated from Day view. Use shadcn-ui Dialog component. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/DayView.tsx",
+          "operation": "modify",
+          "description": "Add UI actions to open create/edit dialogs and trigger delete, with optimistic UX (disabled buttons while saving) and ensure the visible list updates after successful mutations (via React Query invalidation/refetch)."
+        },
+        {
+          "path": "frontend/src/components/schedule/DeleteScheduleItemConfirmDialog.tsx",
+          "operation": "create",
+          "description": "Add a confirmation dialog for delete actions to prevent accidental deletions. Use shadcn-ui AlertDialog. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add a Week overview UI showing a 7-day range summary and enabling navigation to a specific day.",
+      "acceptanceCriteria": [
+        "User can switch between Day and Week views.",
+        "Week view shows the 7-day range containing the selected date and a summary of items per day (e.g., count and earliest start time).",
+        "Clicking a day in Week view navigates/selects that day in Day view."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/WeekView.tsx",
+          "operation": "create",
+          "description": "Implement Week view for the 7-day range containing the selected date, showing per-day summaries (count + earliest start time) with loading/empty states. Use shadcn-ui components for cards/buttons. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/schedule/WeekDaySummaryCard.tsx",
+          "operation": "create",
+          "description": "Create a component to render a single day summary in the week grid/list (date label, item count, earliest start time) and handle click-to-select. Use shadcn-ui styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/utils/datetime.ts",
+          "operation": "modify",
+          "description": "Add helpers to compute the week range containing a selected date and to derive per-day summary fields from fetched items."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire Week view into navigation (switch between Day and Week) and implement shared selected-date state so week clicks update the Day view’s selected date."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Integrate frontend data fetching and mutations with backend via React Query, including loading states, error handling, and cache invalidation.",
+      "acceptanceCriteria": [
+        "All reads/writes for schedule items are performed via the Motoko canister APIs.",
+        "Loading indicators are shown while fetching items; errors are surfaced with a user-friendly message.",
+        "React Query cache invalidation (or equivalent) ensures views stay consistent after mutations."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/api/schedule.queries.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for schedule reads (day range, week range) using useActor() and backendInterface methods, returning consistent loading/error states."
+        },
+        {
+          "path": "frontend/src/api/schedule.mutations.ts",
+          "operation": "create",
+          "description": "Create React Query mutation hooks for create/update/delete schedule items using useActor() and invalidate relevant schedule query keys on success."
+        },
+        {
+          "path": "frontend/src/api/queryKeys.ts",
+          "operation": "create",
+          "description": "Centralize React Query query keys for schedule items and user/profile data to ensure consistent invalidation across Day and Week views."
+        },
+        {
+          "path": "frontend/src/components/auth/AuthGate.tsx",
+          "operation": "create",
+          "description": "Implement an auth gate that blocks schedule data views for anonymous users (per authorization component guidance: require login before showing any application data) and renders AccessDeniedScreen/LoginButton as needed. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/ProfileSetupDialog.tsx",
+          "operation": "create",
+          "description": "Implement first-login profile setup (ask for name) using authorization component guidance: call getCallerUserProfile/saveCallerUserProfile via React Query and avoid modal flash by respecting actor dependency. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap planner views with AuthGate and wire profile setup flow so authenticated users without a profile are prompted once, while still keeping all schedule reads/writes behind authenticated UI."
+        },
+        {
+          "path": "frontend/src/pages/DayView.tsx",
+          "operation": "modify",
+          "description": "Use schedule query/mutation hooks, show loading indicators (e.g., Skeleton/spinner) while fetching, and surface errors with user-friendly messages (including authorization trap errors). Use shadcn-ui Alert for error presentation. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/WeekView.tsx",
+          "operation": "modify",
+          "description": "Use schedule query hooks for week range, display loading/error states, and ensure cache consistency after mutations performed elsewhere (Day view) via shared query keys/invalidation."
+        }
+      ]
+    }
+  ]
+}

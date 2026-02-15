@@ -1,0 +1,18 @@
+{
+  "frontend/src/App.tsx": "Main application component that sets up routing with TanStack Router, manages shared date state via React Context (DateProvider), and wraps the app with ThemeProvider, AuthGate, and ProfileSetupDialog.",
+  "frontend/src/components/layout/AppLayout.tsx": "App layout component with header navigation, logo, view switcher (Day/Week), Today button, login button, and footer with attribution.",
+  "frontend/src/components/auth/LoginButton.tsx": "Login/logout button component that handles Internet Identity authentication and clears React Query cache on logout.",
+  "frontend/src/components/auth/AccessDeniedScreen.tsx": "Full-screen component displayed to unauthenticated users prompting them to log in to access the schedule.",
+  "frontend/src/components/auth/AuthGate.tsx": "Authentication gate component that shows loading state during initialization and AccessDeniedScreen for unauthenticated users.",
+  "frontend/src/components/auth/ProfileSetupDialog.tsx": "Modal dialog that prompts new users to enter their name on first login, preventing modal flash by respecting actor dependency.",
+  "frontend/src/pages/DayView.tsx": "Day view page displaying schedule items for a selected date with date picker, add event button, loading states, empty state, and list of events using shared date context.",
+  "frontend/src/pages/WeekView.tsx": "Week overview page showing a 7-day grid with summary cards for each day, displaying event counts and earliest start times using shared date context.",
+  "frontend/src/components/schedule/ScheduleItemCard.tsx": "Card component displaying a single schedule item with title, time range, duration badge, description, and edit/delete actions with fixed bigint arithmetic.",
+  "frontend/src/components/schedule/ScheduleItemDialog.tsx": "Modal dialog form for creating and editing schedule items with validation for title, date, start/end times, and description.",
+  "frontend/src/components/schedule/DeleteScheduleItemConfirmDialog.tsx": "Confirmation alert dialog for deleting schedule items to prevent accidental deletions.",
+  "frontend/src/components/schedule/WeekDaySummaryCard.tsx": "Card component for week view showing a single day's summary with date, event count, earliest start time, and today badge.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including user profile management and schedule item CRUD with cache invalidation and toast notifications.",
+  "frontend/src/lib/utils.ts": "Utility function for merging Tailwind CSS classes using clsx and tailwind-merge.",
+  "frontend/src/index.css": "Global styles with OKLCH color system defining a cohesive purple-blue theme for both light and dark modes with proper contrast ratios.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending the theme with custom colors, border radius, shadows, animations, and Inter font family."
+}

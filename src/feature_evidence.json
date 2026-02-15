@@ -1,0 +1,115 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-the-core-frontend-layout-for-the-scheduling-app-with-a-consistent-coherent-visual-theme-colors-typography-spacing-and-component-styling-applied-across-all-screens",
+      "featureTitle": "Build the core frontend layout for the scheduling app with a consistent, coherent visual theme (colors, typography, spacing, and component styling) applied across all screens.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/AccessDeniedScreen.tsx",
+        "frontend/src/components/auth/LoginButton.tsx",
+        "frontend/src/components/layout/AppLayout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-day-view-ui-that-lets-a-user-see-all-schedule-items-for-a-selected-date-including-time-blocks-and-status-indicators",
+      "featureTitle": "Create a Day view UI that lets a user see all schedule items for a selected date, including time blocks and status indicators.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/schedule/ScheduleItemCard.tsx",
+        "frontend/src/pages/DayView.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-schedule-item-creation-and-editing-flows-on-the-frontend-form-with-title-date-start-time-end-time-duration-notes-status",
+      "featureTitle": "Add schedule item creation and editing flows on the frontend (form with title, date, start time, end time/duration, notes, status).",
+      "files": [
+        "frontend/src/components/schedule/DeleteScheduleItemConfirmDialog.tsx",
+        "frontend/src/components/schedule/ScheduleItemDialog.tsx",
+        "frontend/src/pages/DayView.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-week-overview-ui-to-help-users-plan-across-multiple-days-and-quickly-navigate-to-a-specific-day",
+      "featureTitle": "Add a Week overview UI to help users plan across multiple days and quickly navigate to a specific day.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/schedule/WeekDaySummaryCard.tsx",
+        "frontend/src/pages/WeekView.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-integrate-frontend-data-fetching-mutations-with-the-backend-using-react-query-including-loading-states-and-error-handling",
+      "featureTitle": "Integrate frontend data fetching/mutations with the backend using React Query, including loading states and error handling.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/AuthGate.tsx",
+        "frontend/src/components/auth/ProfileSetupDialog.tsx",
+        "frontend/src/pages/DayView.tsx",
+        "frontend/src/pages/WeekView.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

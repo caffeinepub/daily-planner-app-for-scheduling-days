@@ -1,0 +1,148 @@
+{
+  "kind": "build_request",
+  "title": "Daily planner app for scheduling days",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement backend data model and storage for a daily scheduling app, including per-user schedules scoped by caller principal.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make an app that help people to schedule their days"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend defines a ScheduleItem type with at least: id, title, date (ISO yyyy-mm-dd), startTime (HH:MM), endTime (HH:MM or duration), optional notes, and status (e.g., planned/done).",
+        "Data is stored per Principal so different users do not see each other’s items.",
+        "Data persists across canister upgrades using stable storage (no migration file unless existing state requires it)."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Provide backend CRUD APIs for schedule items (create, list by date range, update, delete) and basic validation for time ranges.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make an app that help people to schedule their days"
+        ]
+      },
+      "acceptanceCriteria": [
+        "APIs exist to: create an item, get items for a given date, get items for a date range (e.g., week), update an item by id, and delete an item by id.",
+        "Create/update reject invalid time windows where endTime is not after startTime (when endTime is provided).",
+        "List endpoints return items sorted by start time for a given day."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build the core frontend layout for the scheduling app with a consistent, coherent visual theme (colors, typography, spacing, and component styling) applied across all screens.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make an app that help people to schedule their days"
+        ]
+      },
+      "acceptanceCriteria": [
+        "App has a clear header/nav and main content area.",
+        "A single distinct visual theme is applied consistently across views (avoid default unstyled look).",
+        "User-facing text is in English."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Create a Day view UI that lets a user see all schedule items for a selected date, including time blocks and status indicators.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make an app that help people to schedule their days"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can select a date and see a list (or timeline) of items for that date.",
+        "Items are displayed in start-time order and show at least title + time range + status.",
+        "Empty state is shown when a day has no items."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add schedule item creation and editing flows on the frontend (form with title, date, start time, end time/duration, notes, status).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make an app that help people to schedule their days"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can add a new schedule item from the Day view.",
+        "User can edit and delete an existing item.",
+        "Form validation prevents saving when required fields are missing or time range is invalid.",
+        "On successful create/update/delete, the Day view refreshes to reflect changes."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add a Week overview UI to help users plan across multiple days and quickly navigate to a specific day.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make an app that help people to schedule their days"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can switch between Day and Week views.",
+        "Week view shows the 7-day range containing the selected date and a summary of items per day (e.g., count and earliest start time).",
+        "Clicking a day in Week view navigates/selects that day in Day view."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Integrate frontend data fetching/mutations with the backend using React Query, including loading states and error handling.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make an app that help people to schedule their days"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All reads/writes for schedule items are performed via the Motoko canister APIs.",
+        "Loading indicators are shown while fetching items; errors are surfaced with a user-friendly message.",
+        "React Query cache invalidation (or equivalent) ensures views stay consistent after mutations."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (all logic in the main actor file).",
+    "Do not edit frontend files under immutable paths: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui (compose these components instead).",
+    "No external databases or third-party auth providers; only Internet Identity is allowed if authentication UX is needed."
+  ],
+  "nonGoals": [
+    "No integration with external calendars (Google/Apple/Outlook) in this iteration.",
+    "No real-time collaboration or shared calendars between users.",
+    "No push notifications, email reminders, or SMS reminders."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}
